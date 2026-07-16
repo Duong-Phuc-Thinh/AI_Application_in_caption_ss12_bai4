@@ -1,0 +1,93 @@
+SS12_HW04_Prompt_NguyenLeVu_N24DTCN094
+
+BÀI TẬP 04: Sinh Test Case và dữ liệu kiểm thử tự động Mock Data
+
+============================================================
+PROMPT DÙNG TRÊN ANTIGRAVITY
+============================================================
+
+Bạn hãy đóng vai trò là Senior QA Engineer kiêm Java Test Automation Engineer có kinh nghiệm kiểm thử API Spring Boot trong lĩnh vực ngân hàng số/eKYC.
+
+Bối cảnh:
+Ở Bài 03, backend đã sinh xong API Spring Boot cho chức năng "Đăng ký mở tài khoản cơ bản" của ABC Bank.
+
+API cần kiểm thử:
+
+POST /api/v1/accounts/register
+
+Request body gồm:
+- fullName
+- phone
+- email
+- citizenId
+
+Response gồm:
+- accountId
+- accountNumber
+- status: PENDING hoặc ACTIVE
+
+Luật validation từ code:
+1. fullName không được rỗng.
+2. phone không được rỗng và phải đúng định dạng số điện thoại Việt Nam cơ bản.
+3. email không được rỗng và phải đúng định dạng email.
+4. citizenId không được rỗng và phải gồm đúng 12 chữ số.
+5. Không cho phép đăng ký trùng citizenId, phone hoặc email.
+6. Nếu dữ liệu hợp lệ, hệ thống tạo hồ sơ đăng ký và trả về trạng thái PENDING.
+
+Nhiệm vụ:
+Hãy thực hiện đồng thời 3 nhóm công việc sau:
+
+PHẦN 1 - Sinh Test Case:
+Phân tích các trường fullName, email, phone, citizenId và sinh danh sách test case dạng bảng.
+Bảng test case phải bao gồm:
+1. Positive Test Case: dữ liệu hợp lệ.
+2. Negative Test Case: dữ liệu lỗi như để trống, sai định dạng, trùng lặp.
+3. Boundary Test Case: dữ liệu biên như chuỗi quá dài, quá ngắn, citizenId 11 số/12 số/13 số.
+
+Mỗi test case cần có các cột:
+- Test Case ID
+- Nhóm test
+- Mục tiêu kiểm thử
+- Input fullName
+- Input phone
+- Input email
+- Input citizenId
+- Preconditions
+- Expected Result
+- Priority
+
+PHẦN 2 - Sinh dữ liệu kiểm thử Mock Data:
+Sinh 50 dòng dữ liệu giả lập khách hàng dưới định dạng CSV.
+Yêu cầu dữ liệu:
+- Tên khách hàng phải là tên Việt Nam.
+- Số điện thoại dùng đầu số Việt Nam, ví dụ 090, 091, 093, 094, 096, 097, 098, 032, 033, 034, 035, 036, 037, 038, 039.
+- Email hợp lệ.
+- citizenId gồm đúng 12 chữ số.
+- Dữ liệu nên đủ đa dạng, không trùng lặp.
+- CSV có header: fullName,phone,email,citizenId.
+
+PHẦN 3 - Sinh mã Unit Test:
+Dựa trên code Service/Controller ở Bài 03, hãy viết mã nguồn JUnit 5 để test luồng Đăng ký tài khoản.
+Yêu cầu:
+- Sử dụng Java 17.
+- Sử dụng JUnit 5.
+- Sử dụng Mockito khi test Service.
+- Có thể dùng MockMvc khi test Controller.
+- Test Service cần bao phủ:
+  1. Đăng ký thành công.
+  2. Trùng citizenId.
+  3. Trùng phone.
+  4. Trùng email.
+- Test Controller cần bao phủ:
+  1. Request hợp lệ trả về HTTP 201.
+  2. fullName rỗng trả về HTTP 400.
+  3. email sai định dạng trả về HTTP 400.
+  4. phone sai định dạng trả về HTTP 400.
+  5. citizenId không đủ 12 số trả về HTTP 400.
+- Có comment tiếng Việt giải thích từng nhóm test.
+- Đầu ra là mã nguồn Java hoàn chỉnh.
+
+Yêu cầu định dạng đầu ra:
+1. Bảng test case dạng Markdown Table.
+2. CSV mock data trong code block CSV.
+3. JUnit test class trong code block Java.
